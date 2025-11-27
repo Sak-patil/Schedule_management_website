@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Assignment & Daily Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>College Assignment & Daily Task Tracker</h1>
+    </header>
+
+    <main>
+        <section id="assignment-section" class="card">
+            <h2>Subject-wise Assignments</h2>
+            <form id="add-assignment-form">
+                <input type="text" id="assignment-title" placeholder="Assignment Title" required>
+                <textarea id="assignment-description" placeholder="Description (optional)"></textarea>
+                <input type="date" id="assignment-due-date" required>
+                <select id="assignment-subject" required>
+                    <option value="">Select Subject</option>
+                    <!-- Subjects will be dynamically loaded here -->
+                </select>
+                <button type="submit">Add Assignment</button>
+            </form>
+            <div id="subjects-container">
+                <!-- Subjects and their assignments will be displayed here -->
+            </div>
+        </section>
+
+        <section id="daily-tasks-section" class="card">
+            <h2>Daily Tasks</h2>
+            <form id="add-daily-task-form">
+                <input type="text" id="daily-task-title" placeholder="Daily Task Title" required>
+                <button type="submit">Add Daily Task</button>
+            </form>
+            <ul id="daily-tasks-list">
+                <!-- Daily tasks will be displayed here -->
+            </ul>
+        </section>
+
+        <section id="due-today-section" class="card">
+            <h2>Due Today</h2>
+            <ul id="due-today-list">
+                <!-- Tasks due today will be displayed here -->
+            </ul>
+        </section>
+
+        <section id="progress-section" class="card">
+            <h2>Your Progress</h2>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+                <div class="progress-stats">
+                    <p>Total Tasks: <span id="total-tasks">0</span></p>
+                    <p>Completed Tasks: <span id="completed-tasks">0</span></p>
+                    <p>Completion: <span id="completion-percentage">0%</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Edit Task</h3>
+            <form id="edit-task-form">
+                <input type="hidden" id="edit-task-id">
+                <input type="hidden" id="edit-task-type"> <!-- 'assignment' or 'daily' -->
+
+                <label for="edit-title">Title:</label>
+                <input type="text" id="edit-title" required>
+
+                <div id="edit-assignment-fields">
+                    <label for="edit-description">Description:</label>
+                    <textarea id="edit-description"></textarea>
+                    <label for="edit-due-date">Due Date:</label>
+                    <input type="date" id="edit-due-date">
+                    <label for="edit-subject">Subject:</label>
+                    <select id="edit-subject"></select>
+                </div>
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
